@@ -20,13 +20,14 @@ dist/
 build/
 .vite/
 coverage/
+.eslintcache
 
 # Databases
 *.db
 *.sqlite
 *.sqlite3
 
-# Runtime data, artifacts, logs (keep folders via .gitkeep)
+# Runtime data, artifacts, logs
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
@@ -39,7 +40,11 @@ artifacts/reports/*
 !artifacts/reports/.gitkeep
 logs/*
 !logs/.gitkeep
+*.log
 
 # OS / Editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+
