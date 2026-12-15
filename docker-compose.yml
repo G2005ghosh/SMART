@@ -1,0 +1,89 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: smart-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: smart-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  ml-service:
+    build:
+      context: ./ml-service
+    container_name: smart-ml-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - ARTIFACTS_DIR=/app/artifacts
+      - DATA_DIR=/app/data
+      - LOGS_DIR=/app/logs
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./logs:/app/logs
+
+  backend:
+    build:
+      context: ./backend
+    container_name: smart-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/smart
+      - ML_SERVICE_URL=http://ml-service:8000
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - mongo
+      - ml-service
+      - redis
+    volumes:
+      - ./logs:/app/logs
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: smart-frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - .env
+    depends_on:
+      - backend
+
+  loki:
+    image: grafana/loki:2.9.3
+    container_name: smart-loki
+    ports:
+      - "3100:3100"
+    command:
+      - -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - ./docker/loki/local-config.yaml:/etc/loki/local-config.yaml:ro
+
+  tempo:
+    image: ghcr.io/grafana/tempo:2.5.0
+    container_name: smart-tempo
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ./docker/tempo/config.yaml:/etc/tempo/config.yaml:ro
+
+volumes:
+  mongo-data:
+  redis-data:

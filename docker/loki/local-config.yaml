@@ -1,0 +1,59 @@
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+
+common:
+  # Since we don't ship logs via container labels in this minimal setup,
+  # we rely on the backend writing to a shared volume or using Loki as a
+  # placeholder. In production, configure containers to push logs to Loki.
+  # For now, Loki runs as a log store but backend logs go to stdout.
+  log_dirs:
+  - /loki/chunks
+
+compactor:
+  configuration:
+    shared_storage:
+      filesystem:
+        directory: /loki/chunks
+
+schema_config:
+  configs:
+  - from: 2020-10-24
+    store: boltdb_shipper
+    object_storage:
+      aws:
+        s3: false
+    schema: v11
+
+storage_config:
+  boltdb_shipper:
+    active_index_ttl_days: 365
+    cache_location: /loki/chunks
+    index:
+      boltdb_shipper:
+        active_index_ttl_days: 365
+    object_storage: filesystem
+  filesystem:
+    directory: /loki/chunks
+
+enabled: true
+
+frontend:
+  http_listen_port: 3100
+  http_addr: 0.0.0.0
+
+auth:
+  skip_login: true
+  skip_verify: true
+
+server:
+  http_listen_port: 3100
+  logging_enabled: false
+
+chunk_store_config:
+  fixed_index_memory_size: 1000000
+
+shared_store:
+  filesystem:
+    directory: /loki/chunks

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SMART — Stock Market Analysis and Research with Time-Series Forecasting (LSTM, GRU, ARIMA, ARIMAX) and FinBERT News Sentiment."
+    />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)" />
+    <title>SMART — Stock Market Analysis &amp; Time-Series Forecasting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("smart-theme");
+          // Default to the old light theme; only an explicit stored "dark" opt-in stays dark.
+          if (stored === "dark") {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#070b14] dark:text-slate-100 dark:selection:bg-cyan-400/20"
+    style="background-color: var(--smart-bg-canvas); color: var(--smart-text-primary)"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
